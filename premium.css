@@ -788,3 +788,76 @@ img.fx.stkx { width: 1.4em; height: 1.4em; vertical-align: -0.32em; }
 @media (max-width: 980px) { .ip-pol { width: 160px; padding: 8px 8px 34px; } .ip-pol.pl1 { margin: -220px 0 0 6px; } .ip-pol.pl2 { margin: -190px 0 0 46px; } .ip-o { font-size: 96px; } }
 @media (max-width: 560px) { .ip-pol { width: 130px; } .ip-pol.pl1 { margin: -190px 0 0 -4px; } .ip-pol.pl2 { margin: -168px 0 0 30px; } .ip-o { font-size: 74px; left: 2%; } .iphone { transform: rotateZ(-12deg); } .ip-float { scale: .8; } }
 @media (prefers-reduced-motion: reduce) { .ip-pol { animation: none; } }
+
+
+/* =====================================================================
+   Sarlavha: suzuvchi kapsula (C variant)
+   ===================================================================== */
+.header, .header.scrolled { background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-top: 12px; transition: padding .35s; }
+.header.scrolled { padding-top: 8px; }
+.header-inner { position: relative; height: 62px !important; width: min(1240px, 100% - 32px); padding: 0 8px 0 14px; gap: 14px !important;
+  background: rgba(20,20,23,.82); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 999px; box-shadow: 0 14px 34px -14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05);
+  transition: height .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), background .3s; }
+.header.scrolled .header-inner { height: 54px !important; width: min(1120px, 100% - 24px); background: rgba(17,17,20,.9); }
+.logo-mark { width: 36px; height: 36px; border-radius: 50%; animation: none; box-shadow: none; }
+.logo-mark svg { width: 22px; }
+.header.scrolled .logo-mark { width: 32px; height: 32px; }
+
+/* Menyu: o'rtada, faol bo'lim — tekis kulrang kapsula */
+.nav { margin: 0 auto; gap: 2px; }
+.nav a { border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.nav-glider { height: 36px; margin-top: -18px; border-radius: 999px; background: rgba(255,255,255,.08); border: 0; box-shadow: none; }
+.nl > span::after { text-shadow: none; }
+
+/* Qidiruv: yopiq holatda dumaloq ikonka, bosilganda kapsula bo'ylab ochiladi */
+.search { flex: 0 0 42px; max-width: none; min-width: 0; margin-left: 0; transition: flex-basis .4s cubic-bezier(.2,.8,.2,1); }
+.search > svg { left: 12px; width: 18px; pointer-events: none; color: #d4d4d8; z-index: 1; }
+.search input { height: 42px; padding: 0 0 0 42px; border-radius: 999px; border: 0; background: transparent; cursor: pointer; color: transparent; transition: background .2s, padding .3s; }
+.search input::placeholder { color: transparent; }
+.search input:hover { background: rgba(255,255,255,.07); }
+.search input::-webkit-search-cancel-button { display: none; }
+.header.searching .search { flex: 1 1 auto; }
+.header.searching .search input { cursor: text; color: var(--text); padding: 0 18px 0 44px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.header.searching .search input::placeholder { color: #77777f; }
+.header.searching .search input:focus { box-shadow: inset 0 0 0 1px rgba(225,15,42,.6); }
+.header.searching .nav { display: none; }
+.suggest { top: calc(100% + 14px); border-radius: 20px; }
+
+/* O'ng tomon */
+.header-actions { gap: 2px; align-items: center; }
+#themeBtn, .nav-tools [data-proxy="themeBtn"] { display: none !important; }
+.icon-btn { width: 42px; height: 42px; border-radius: 50%; color: #d4d4d8; }
+.icon-btn:hover { background: rgba(255,255,255,.07); color: #fff; transform: none; }
+.icon-btn svg { width: 20px; }
+.badge { top: 2px; right: 1px; box-shadow: 0 0 0 2px #141417; }
+.acc-btn { height: 42px; margin: 0 2px 0 6px; padding: 0 18px 0 14px; background: #e10f2a; box-shadow: none; font-weight: 700; }
+.acc-btn::after { display: none; }
+.acc-btn:hover { transform: none; background: #f01834; box-shadow: none; }
+.acc-btn.on { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.header.searching .acc-btn .acc-label { display: none; }
+.header.searching .acc-btn { padding: 0 12px; }
+
+/* Burger menyu: kapsula ostida alohida kartochka */
+@media (max-width: 1240px) {
+  .nav, .nav.open { top: calc(100% + 10px) !important; left: 0; right: 0; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); background: rgba(20,20,23,.96); backdrop-filter: blur(18px); margin: 0; }
+  .search { margin-left: auto; }
+}
+/* Planshet va telefon: qidiruv ikkinchi qatorga tushmaydi — kapsula ichida ochiladi */
+@media (max-width: 860px) {
+  .header-inner { flex-wrap: nowrap !important; padding: 0 6px 0 10px !important; gap: 4px !important; }
+  .search { order: 0 !important; flex: 0 0 40px !important; }
+  .header.searching .search { flex: 1 1 auto !important; }
+  .header.searching .logo-text, .header.searching .header-actions > :not(.acc-btn):not(.burger) { display: none; }
+  .header-actions { margin-left: 0 !important; }
+}
+@media (max-width: 640px) {
+  .header { padding-top: 8px; }
+  .header-inner { height: 56px !important; width: calc(100% - 16px); }
+  .header.scrolled .header-inner { height: 52px !important; width: calc(100% - 16px); }
+  .icon-btn { width: 38px; height: 38px; }
+  .acc-btn { height: 38px; padding: 0 12px; margin-left: 2px; }
+  .logo-mark { width: 32px; height: 32px; }
+  .header.searching .logo { display: none; }
+}
+@media (max-width: 400px) { .logo-text { font-size: 13px; } .acc-btn .acc-label { display: none; } .acc-btn { padding: 0 10px; } }
