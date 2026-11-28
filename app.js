@@ -814,7 +814,10 @@ suggest.addEventListener("click", (e) => {
   else if (e.target.closest(".sg-all")) applySearch();
   else if (e.target.closest("[data-sgai]") && window.openOpusAI) { suggest.hidden = true; window.openOpusAI(searchInput.value); }
 });
-document.addEventListener("click", (e) => { if (!e.target.closest("#searchBox")) suggest.hidden = true; });
+document.addEventListener("click", (e) => { if (!e.target.closest("#searchBox")) { suggest.hidden = true; header.classList.remove("searching"); } });
+// Kapsula sarlavha: qidiruv ikonkasi bosilganda kapsula ichida keng maydon bo'lib ochiladi
+searchInput.addEventListener("focus", () => header.classList.add("searching"));
+searchInput.addEventListener("keydown", (e) => { if (e.key === "Escape") { header.classList.remove("searching"); searchInput.blur(); } });
 
 // ---------- Filters ----------
 $("[data-filter-deal]") && $("[data-filter-deal]").addEventListener("click", () => {
