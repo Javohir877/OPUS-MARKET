@@ -840,7 +840,7 @@ img.fx.stkx { width: 1.4em; height: 1.4em; vertical-align: -0.32em; }
 
 /* Burger menyu: kapsula ostida alohida kartochka */
 @media (max-width: 1240px) {
-  .nav, .nav.open { top: calc(100% + 10px) !important; left: 0; right: 0; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); background: rgba(20,20,23,.96); backdrop-filter: blur(18px); margin: 0; }
+  .nav, .nav.open { top: calc(100% + 10px) !important; left: 0; right: 0; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); background: #141417; margin: 0; }
   .search { margin-left: auto; }
 }
 /* Planshet va telefon: qidiruv ikkinchi qatorga tushmaydi — kapsula ichida ochiladi */
