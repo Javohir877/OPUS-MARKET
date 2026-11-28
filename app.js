@@ -1988,6 +1988,8 @@ function openAccount(tab) {
   $("#accountPage").hidden = false;
   if (!location.hash.startsWith("#account")) history.pushState(null, "", "#account-" + tab);
   accTab(tab);
+  // Kabinet allaqachon ochiq bo'lsa ham — tanlangan bo'lim ko'rinsin (pastga aylantirilgan bo'lishi mumkin)
+  if (was) scrollTo({ top: 0, behavior: "smooth" });
   if (!was) {
     scrollTo({ top: 0 });
     const pg = $("#accountPage"); pg.classList.remove("acc-enter"); void pg.offsetWidth; pg.classList.add("acc-enter");
