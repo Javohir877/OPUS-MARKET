@@ -17,7 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=49" />
-  <link rel="stylesheet" href="premium.css?v=23" />
+  <link rel="stylesheet" href="premium.css?v=24" />
+  <link rel="stylesheet" href="pages.css?v=1" />
   <link rel="stylesheet" href="catalog.css?v=3" />
 </head>
 <body>
@@ -58,6 +59,7 @@
         <a href="#showcase">3D Shou</a>
         <a href="#categories">Kategoriyalar</a>
         <a href="#products">Mahsulotlar</a>
+        <a href="#yigish">PC yig'ish</a>
         <a href="#news">Yangiliklar</a>
         <a href="#deals">Aksiya</a>
         <a href="#contact">Aloqa</a>
@@ -226,7 +228,7 @@
   <section class="section container" id="builds">
     <div class="bx-head">
       <div><span class="qz-kicker"><i></i>Tayyor to'plamlar</span><h2>Yig'ilgan, sozlangan, tayyor</h2></div>
-      <p>Uch darajadagi tayyor kompyuterlarimiz — yig'ilgan, sinovdan o'tgan va kafolat bilan.</p>
+      <p>Uch darajadagi tayyor kompyuterlarimiz — yig'ilgan, sinovdan o'tgan va kafolat bilan. <a href="#yigish" class="bx-link">Yoki o'zingiz yig'ing →</a></p>
     </div>
     <div class="bs" id="buildGrid"></div>
   </section>
@@ -479,6 +481,30 @@
     </div>
   </section>
   <!-- Kabinet sahifasi: buyurtmalar, kuzatuvlar, sharhlar, profil -->
+  <section class="pg-page pp-page" id="productPage" hidden aria-label="Mahsulot">
+    <div class="container">
+      <div class="pp-top"><a href="#products" class="acc-back" data-pgback>← Orqaga</a><nav class="pp-crumbs" id="ppCrumbs" aria-label="Joylashuv"></nav></div>
+      <div id="productModalBody"></div>
+      <section class="pp-sec" id="ppTogether" hidden></section>
+      <section class="pp-sec" id="ppSimilar" hidden></section>
+    </div>
+  </section>
+
+  <section class="pg-page bp-page" id="builderPage" hidden aria-label="Kompyuter yig'ish">
+    <div class="container">
+      <div class="pp-top"><a href="#hero" class="acc-back" data-pgback>← Do'konga qaytish</a></div>
+      <header class="bp-head">
+        <span class="qz-kicker"><i></i>Konfigurator</span>
+        <h1>Kompyuteringizni <em>o'zingiz yig'ing</em></h1>
+        <p>Har bo'limdan qism tanlang — moslik, quvvat va narx shu zahoti hisoblanadi.</p>
+      </header>
+      <div class="bp-grid">
+        <div class="bp-slots" id="bpSlots"></div>
+        <aside class="bp-sum" id="bpSum"></aside>
+      </div>
+    </div>
+  </section>
+
   <section class="acc-page" id="accountPage" hidden aria-label="Kabinet">
     <div class="container">
       <a href="#hero" class="acc-back" id="accBack">← Do'konga qaytish</a>
@@ -536,37 +562,43 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer" id="contact" data-node="Aloqa">
-    <div class="container footer-grid">
-      <div>
-        <a href="#hero" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="3.4"/></svg></span><span class="logo-text">OPUS<b>MARKET</b></span></a>
-        <p class="muted">Kompyuterlar va aksessuarlar bo'yicha ishonchli onlayn do'koningiz.</p>
-        <div class="socials">
-          <a href="#" title="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3.2 15.1c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.6z"/></svg></a>
-          <a href="#" title="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM17.5 5.5a1 1 0 110 2 1 1 0 010-2z"/></svg></a>
-          <a href="#" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.8 15V9l5.7 3-5.7 3z"/></svg></a>
+  <footer class="footer ft" id="contact" data-node="Aloqa">
+    <div class="container">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <a href="#hero" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="3.4"/></svg></span><span class="logo-text">OPUS<b>MARKET</b></span></a>
+          <p>Noutbuklar, kompyuterlar va aksessuarlar — original, rasmiy kafolat bilan.</p>
+          <div class="ft-soc">
+            <a data-soc="tg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3.2 15.1c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.6z"/></svg>Telegram</a>
+            <a data-soc="ig" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM17.5 5.5a1 1 0 110 2 1 1 0 010-2z"/></svg>Instagram</a>
+          </div>
+        </div>
+        <nav class="ft-col" aria-label="Do'kon">
+          <h5>Do'kon</h5>
+          <a href="#categories">Kategoriyalar</a><a href="#products">Barcha mahsulotlar</a><a href="#yigish">Kompyuter yig'ish</a><a href="#deals">Aksiyalar</a><a href="#news">Yangiliklar</a>
+        </nav>
+        <nav class="ft-col" aria-label="Xaridorlarga">
+          <h5>Xaridorlarga</h5>
+          <a href="#features" data-fsgo="0">Yetkazib berish</a><a href="#features" data-fsgo="1">Kafolat</a><a href="#features" data-fsgo="2">Bo'lib to'lash</a><a href="#features" data-fsgo="3">Qaytarish</a><a href="#account-orders">Buyurtmalarim</a>
+        </nav>
+        <div class="ft-col ft-shop">
+          <h5>Do'kon manzili</h5>
+          <span class="ft-open" id="ftOpen">Har kuni 09:00 – 21:00</span>
+          <a class="ft-line" href="tel:+998712000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>+998 71 200 00 00</a>
+          <a class="ft-line" href="https://www.google.com/maps/search/?api=1&amp;query=Toshkent%2C%20Amir%20Temur%20ko%27chasi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>Toshkent sh., Amir Temur ko'chasi<em>Xaritada ochish ↗</em></a>
         </div>
       </div>
-      <div>
-        <h5>Bo'limlar</h5>
-        <a href="#categories">Kategoriyalar</a><a href="#products">Mahsulotlar</a><a href="#deals">Aksiyalar</a>
+      <div class="ft-pay"><small>To'lov usullari</small><div class="footer-pay" id="footerPay"></div></div>
+      <div class="ft-word" aria-hidden="true">OPUS MARKET</div>
+      <div class="ft-bot">
+        <span>© <span id="year"></span> OPUS MARKET. Barcha huquqlar himoyalangan.</span>
+        <a href="admin.html" class="admin-link">Admin</a>
       </div>
-      <div>
-        <h5>Yordam</h5>
-        <a href="#">Yetkazib berish</a><a href="#">Kafolat</a><a href="#">To'lov usullari</a><a href="#">Qaytarish</a>
-      </div>
-      <div>
-        <h5>Aloqa</h5>
-        <a href="tel:+998712000000"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>+998 71 200 00 00</a>
-        <a href="#"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>Toshkent sh., Amir Temur ko'chasi</a>
-        <a href="#"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.4l3.2 1.9-.9 1.5L11 13V7h2z"/></svg>Har kuni 09:00 – 21:00</a>
-      </div>
-    </div>
-    <div class="container footer-pay" id="footerPay"></div>
-    <div class="container copyright">© <span id="year"></span> OPUS MARKET. Barcha huquqlar himoyalangan. · <a href="admin.html" class="admin-link">Admin</a>
-      <p class="photo-note">Bezak rasmlari: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Mahsulot fotosuratlari: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> mualliflari (CC litsenziyalari) — har bir rasm muallifi mahsulot oynasida ko'rsatilgan.</p>
+      <p class="photo-note">Bezak rasmlari: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Mahsulot fotosuratlari: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> mualliflari (CC litsenziyalari) — har bir rasm muallifi mahsulot sahifasida ko'rsatilgan.</p>
     </div>
   </footer>
+
+  <div class="pp-bar" id="ppBar"></div>
 
   <!-- Overlay -->
   <div class="overlay" id="overlay"></div>
@@ -646,12 +678,6 @@
     </div>
   </div>
 
-  <div class="modal" id="productModal">
-    <div class="modal-box modal-product">
-      <button type="button" class="close" data-close aria-label="Mahsulot oynasini yopish">✕</button>
-      <div id="productModalBody"></div>
-    </div>
-  </div>
 
   <!-- Checkout modal -->
   <div class="modal" id="checkoutModal">
@@ -768,7 +794,8 @@
   </script>
   <script src="fx-emoji.js?v=2"></script>
   <script src="ui-select.js?v=3"></script>
-  <script src="app.js?v=62"></script>
+  <script src="app.js?v=64"></script>
+  <script src="pages.js?v=1"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="showcase.js?v=33"></script>
   <script src="scrollfx.js?v=33"></script>
