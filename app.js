@@ -836,6 +836,7 @@ $("#resetFilters").addEventListener("click", () => {
 // ---------- Product modal ----------
 function openProduct(id) {
   const p = byId(id);
+  if (!p) return;
   const c = catOf(p);
   let qty = 1;
   let months = 12;
@@ -930,7 +931,7 @@ function openProduct(id) {
     if (addToCart(id, qty, null, true) === false) return;
     closeAll(); openCheckout();
   });
-  openLayer($("#productModal"));
+  showProductPage(p); // alohida sahifa (pages.js)
   addRecent(id);
 }
 
@@ -1983,6 +1984,7 @@ function openAccount(tab) {
   f.region.value = u.region || "Toshkent shahri";
   $("#passForm").reset();
   closeAll(false, true);
+  if (typeof closePages === "function") closePages();
   const was = document.body.classList.contains("acc-open");
   document.body.classList.add("acc-open");
   $("#accountPage").hidden = false;
@@ -2387,7 +2389,6 @@ async function siteNotices() {
 }
 setTimeout(siteNotices, 2500);
 // Ulashilgan havola: #product-12 yoki #p-12 — mahsulot oynasi ochiladi
-{ const m = location.hash.match(/^#(?:product|p)-(\d+)$/); if (m) setTimeout(() => { if (byId(+m[1])) { openProduct(+m[1]); history.replaceState(null, "", location.pathname + location.search); } }, 900); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) siteNotices(); });
 
 // =====================================================================
