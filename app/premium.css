@@ -104,3 +104,29 @@ html, body { -webkit-font-smoothing: antialiased; }
 .dk-img img[src*="img/cut/"] { object-fit: contain; padding: 12%; filter: drop-shadow(0 14px 16px rgba(0,0,0,.55)); }
 .gal img[src*="img/cut/"] { object-fit: contain; padding: 10%; }
 .gal .gs:has(img[src*="img/cut/"]) > i { opacity: .25; }
+
+
+/* ---------- A'zolik kartasi: grafit, ingichka qizil urg'u (qizil gradient o'rniga) ---------- */
+.lan-card { background: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.07), transparent 55%), linear-gradient(160deg, #222227 0%, #161619 55%, #101012 100%) !important;
+  border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 50px -20px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08) !important; color: #f4f4f5; }
+.lan-card::after { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: #e10f2a; }
+.lan-card::before { opacity: .06 !important; }
+.lan-glare { background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.07) 50%, transparent 58%) !important; }
+.lan-strap path { stroke: #2a2a2f; stroke-width: 7; }
+.lan::before { background: linear-gradient(#cfcfd4, #6b6b72); }
+.lan-hole { background: #0b0b0c; }
+.lan-top .brand i { background: #e10f2a; }
+.lan-top .brand b { color: #e10f2a; opacity: 1; }
+.lan-top em { font-size: 9px; color: #a1a1aa; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+.lan .prof { background: transparent !important; border: 0 !important; }
+.lan .prof b { font-size: 20px; }
+.lan .prof .ava { background: #1f1f24 !important; border: 1px solid rgba(255,255,255,.18) !important; }
+.lan-bot { border-top-color: rgba(255,255,255,.1); color: #a1a1aa; }
+.prof .ava.pic { padding: 0; overflow: hidden; }
+.prof .ava.pic img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+
+/* ---------- Xabarnoma (toast): ixcham, ro'yxatni kamroq to'sadi ---------- */
+.toast { background: rgba(28,28,32,.94) !important; backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; font-size: 13.5px; padding: 10px 14px; box-shadow: 0 16px 34px -10px rgba(0,0,0,.7); }
+.toast.act { padding: 8px 8px 8px 14px; gap: 10px; }
+.toast.act span { flex: 1; min-width: 0; }
+.toast.act button { color: #fff; background: #e10f2a; font-size: 13px; padding: 8px 12px; border-radius: 11px; white-space: nowrap; }
