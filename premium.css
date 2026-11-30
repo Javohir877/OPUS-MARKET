@@ -865,3 +865,6 @@ img.fx.stkx { width: 1.4em; height: 1.4em; vertical-align: -0.32em; }
 /* Savat belgisi: ikonkani to'smaydigan ixcham nishon (ikonkaning yuqori o'ng burchagida) */
 .header .badge { top: 5px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; font-weight: 800; box-shadow: 0 0 0 2px #141417; }
 .badge[hidden], .badge:empty { display: none !important; }
+
+/* Avatar harfi aylananing aynan markazida */
+.acc-ini, .acc-ava { display: grid !important; place-items: center !important; text-align: center; line-height: 1 !important; padding: 0 !important; }
