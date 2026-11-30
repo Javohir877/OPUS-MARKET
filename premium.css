@@ -868,3 +868,7 @@ img.fx.stkx { width: 1.4em; height: 1.4em; vertical-align: -0.32em; }
 
 /* Avatar harfi aylananing aynan markazida */
 .acc-ini, .acc-ava { display: grid !important; place-items: center !important; text-align: center; line-height: 1 !important; padding: 0 !important; }
+
+/* Yashirin bosh harf doirachasi ko'rinib qolmasin; tor telefonda logotip qidiruvga tegmasin */
+.acc-ini[hidden] { display: none !important; }
+@media (max-width: 400px) { .header .logo-text { font-size: 12px; letter-spacing: .6px; } .header .logo { gap: 7px; } .header .logo-mark { width: 30px; height: 30px; } }
