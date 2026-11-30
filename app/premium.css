@@ -130,3 +130,6 @@ html, body { -webkit-font-smoothing: antialiased; }
 .toast.act { padding: 8px 8px 8px 14px; gap: 10px; }
 .toast.act span { flex: 1; min-width: 0; }
 .toast.act button { color: #fff; background: #e10f2a; font-size: 13px; padding: 8px 12px; border-radius: 11px; white-space: nowrap; }
+
+/* Avatar harfi aylananing aynan markazida */
+.prof .ava { display: grid !important; place-items: center !important; text-align: center; line-height: 1 !important; padding: 0 !important; flex: none; }
