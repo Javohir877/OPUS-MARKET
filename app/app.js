@@ -977,7 +977,7 @@ function profileScreen() {
   const active = O.filter((o) => !["Yetkazildi", "Bekor qilindi"].includes(o.status)).length;
   return {
     html: `<div class="home-hdr"><h1 style="font-size:22px">Kabinet</h1></div><div class="sb pad-bar">
-      <div class="prof"><div class="ava">${esc(initials(u.name))}</div><div><b>${esc(u.name)}</b><small>${esc(fmtPhone(u.phone))}</small></div></div>
+      <div class="prof"><div class="ava${/^data:image\/(jpeg|webp|png);base64,/.test(u.avatar || "") ? " pic" : ""}">${/^data:image\/(jpeg|webp|png);base64,/.test(u.avatar || "") ? `<img src="${esc(u.avatar)}" alt="" />` : esc(initials(u.name))}</div><div><b>${esc(u.name)}</b><small>${esc(fmtPhone(u.phone))}</small></div></div>
       <div class="stats"><button data-m="orders"><b>${S.orders ? O.length : "…"}</b><small>Buyurtmalar</small></button><button data-m="active"><b>${S.orders ? active : "…"}</b><small>Faol</small></button><button data-gofav><b>${S.fav.length}</b><small>Saralangan</small></button></div>
       <div class="menu">
         <button class="mi" data-m="orders"><span class="ri">📦</span><span>Buyurtmalarim</span></button>
