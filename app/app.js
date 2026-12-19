@@ -1488,6 +1488,7 @@ const WM_W = [330, 500, 960];
 function pcut(p) { return p && Array.isArray(S.settings.cutIds) && S.settings.cutIds.includes(p.id) ? "../img/cut/p" + p.id + ".webp" : null; }
 const pimg = (p, w) => pcut(p) || hi(p.img, w);
 function hi(id, w = 330) {
+  if (id && id.startsWith("../")) return id; // lokal fonsiz rasm — yo'l tayyor
   if (!id || !id.startsWith("wm:")) return pic(id);
   const path = id.slice(3), i = path.lastIndexOf("/"), dir = path.slice(0, i), name = path.slice(i + 1);
   if (/\.(svg|gif|tiff?)$/i.test(name)) return pic(id);
