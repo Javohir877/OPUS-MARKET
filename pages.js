@@ -196,7 +196,7 @@ function pcChecks(b) {
   const need = ms === "LGA1151" || ms === "AM4" ? "4" : ms === "AM5" ? "5" : ddrOf(mb), r = ddrOf(ram);
   R.push(!mb || !ram ? { t: "Xotira turi", st: "wait", s: "Ona plata va xotira tanlang" } : need && r && need !== r ? { t: "Xotira turi", st: "bad", s: `Ona plata DDR${need}, tanlangan xotira DDR${r}` } : { t: "Xotira turi", st: "ok", s: r ? `DDR${r} — mos` : "Nomuvofiqlik topilmadi" });
   const pw = pcPower(b), w = psu ? wattOf(spec(psu, /quvvat/i) || psu.name) : 0;
-  R.push(!psu ? { t: "Blok quvvati", st: "wait", s: `Tavsiya: kamida ${pw.rec}W` } : w && w < pw.rec ? { t: "Blok quvvati", st: "bad", s: `${w}W kam — kamida ${pw.rec}W kerak` } : { t: "Blok quvvati", st: "ok", s: `${w}W — yetarli (zaxira bilan)` });
+  R.push(!psu ? { t: "Blok quvvati", st: "wait", s: pw.draw ? `Tavsiya: kamida ${pw.rec}W` : "Blok pitaniya tanlang" } : w && w < pw.rec ? { t: "Blok quvvati", st: "bad", s: `${w}W kam — kamida ${pw.rec}W kerak` } : { t: "Blok quvvati", st: "ok", s: `${w}W — yetarli (zaxira bilan)` });
   const cl = spec(cool, /soket/i).toUpperCase().replace(/\s+/g, "");
   R.push(!cool || !cpu ? { t: "Sovutish", st: "wait", s: "Protsessor va sovutish tanlang" } : cs && cl && !cl.includes(cs) && !(cs.startsWith("AM") && cl.includes("AM4/AM5")) ? { t: "Sovutish", st: "bad", s: `Kuler ${cs} razyomini qo'llamaydi` } : { t: "Sovutish", st: "ok", s: "Protsessorga mos" });
   return R;
@@ -316,3 +316,10 @@ $("#builderPage").addEventListener("click", (e) => {
   };
   setTimeout(go, 400);
 })();
+
+// Katalog: "Yana ko'rsatish"
+$("#moreProducts").addEventListener("click", () => { shownN += PAGE_N(); renderProducts(); });
+
+// Pastki xarid paneli ko'ringanda suzuvchi tugmalar uning ustiga ko'tariladi
+new MutationObserver(() => document.body.classList.toggle("ppbar-on", $("#ppBar").classList.contains("show") && document.body.classList.contains("pp-open")))
+  .observe($("#ppBar"), { attributes: true, attributeFilter: ["class"] });
