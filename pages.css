@@ -187,3 +187,38 @@ body:not(.pp-open) .pp-bar { display: none; }
 .ft .photo-note a { color: #77777f; }
 @media (max-width: 980px) { .ft-top { grid-template-columns: 1fr 1fr; } .ft-brand { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .ft { padding-top: 44px; } .ft-top { gap: 28px; } .ft-shop { grid-column: 1 / -1; } }
+
+/* ---------- Telefon tekshiruvidan keyingi tuzatishlar ---------- */
+/* Katalog: "Yana ko'rsatish" */
+.more-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; margin: 22px auto 0; padding: 14px 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); color: #f4f4f5; font-weight: 700; font-size: 15px; }
+.more-btn:hover { border-color: rgba(255,255,255,.3); }
+.more-btn small { font-size: 12px; font-weight: 500; color: #8a8a93; }
+.more-btn[hidden] { display: none; }
+/* Kapsula ortidan pastdagi matnlar ko'rinmasin */
+.header::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% - 18px); background: linear-gradient(180deg, #0b0b0c 0%, rgba(11,11,12,.92) 60%, rgba(11,11,12,0)); pointer-events: none; z-index: -1; }
+/* Qidiruv takliflari: fonsiz rasm qora fonda ko'rinsin */
+.sg-item img[src*="img/cut/"] { box-sizing: border-box; padding: 4px; background: radial-gradient(75% 70% at 50% 35%, #34343b, #1b1b1f); }
+/* Mahsulot sahifasida pastki panel ochiq bo'lsa — suzuvchi tugmalar uning ustida */
+body.ppbar-on .oa-fab { bottom: 86px !important; }
+body.ppbar-on .to-top { bottom: 154px !important; }
+@media (max-width: 640px) {
+  /* Tepaga qaytish tugmasi telefonda matnni to'sardi — yashiramiz, AI tugmasi kichikroq */
+  .to-top { display: none !important; }
+  .oa-fab { width: 50px !important; height: 50px !important; right: 12px !important; bottom: 12px !important; }
+  /* Narx bitta qatorda */
+  .card .price { font-size: 16px; white-space: nowrap; letter-spacing: -.3px; }
+  .card .old { font-size: 11px; }
+  .card .monthly { font-size: 11px; }
+  /* Bosish nishonlari kattaroq */
+  .card .add-btn, .card .cmp { width: 38px; height: 38px; }
+  .ph-dots button { position: relative; }
+  .ph-dots button::after { content: ""; position: absolute; inset: -14px -6px; }
+  .ft-col > a { padding: 5px 0; }
+  .ft-col { gap: 4px; }
+  /* Footer: to'lov usullari sarlavhasi tepada */
+  .ft-pay { flex-direction: column; align-items: flex-start; gap: 12px; }
+  /* Mahsulot sahifasi: galereya ostidagi to'lov logotiplari ortiqcha (savatda bor) */
+  .pp-page .pm-pay { display: none; }
+  .pp-page .pm-credit { font-size: 11px; }
+}
+@media (max-width: 380px) { .card .price { font-size: 14.5px; } }
