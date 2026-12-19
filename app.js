@@ -717,10 +717,18 @@ const cardIO = new IntersectionObserver((entries) => entries.forEach((en) => {
   cardIO.unobserve(en.target);
 }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
+// Katalog sahifalab ko'rsatiladi: telefonda 12 ta, kompyuterda 24 ta, keyin "Yana ko'rsatish"
+const PAGE_N = () => (innerWidth < 640 ? 12 : 24);
+let shownN = 0;
 function renderProducts() {
-  const list = filtered();
+  const all = filtered();
   const grid = $("#productGrid");
+  const sig0 = [state.cat, state.query, state.minPrice, state.maxPrice, state.sort, state.dealsOnly, [...state.brands].join(), JSON.stringify(state.flags), Object.entries(state.facets).map(([k, v]) => k + [...v]).join()].join("|");
+  if (sig0 !== lastSig || !shownN) shownN = PAGE_N();
+  const list = all.slice(0, shownN);
   grid.innerHTML = list.map(productCard).join("");
+  const more = $("#moreProducts");
+  if (more) { const left = all.length - list.length; more.hidden = left <= 0; more.innerHTML = `Yana ko'rsatish <small>${Math.min(left, PAGE_N())} / ${left} ta qoldi</small>`; }
   const sig = [state.cat, state.query, state.minPrice, state.maxPrice, state.sort, state.dealsOnly, [...state.brands].join(), JSON.stringify(state.flags), Object.entries(state.facets).map(([k, v]) => k + [...v]).join()].join("|");
   if (sig !== lastSig && !reduceMotion) {
     const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length || 1;
@@ -737,10 +745,10 @@ function renderProducts() {
     if (im.complete && im.naturalWidth) { im.classList.add("loaded"); done(); }
     else { im.addEventListener("load", done); im.addEventListener("error", done); }
   });
-  $("#emptyState").hidden = list.length > 0;
+  $("#emptyState").hidden = all.length > 0;
   const catName = state.cat === "all" ? "Barcha mahsulotlar" : (CATEGORIES.find((c) => c.id === state.cat) || {}).name || "Mahsulotlar";
-  $("#resultInfo").innerHTML = `${esc(state.dealsOnly ? "Chegirmadagi mahsulotlar" : catName)} · <b>${list.length}</b> ta topildi`;
-  $("#fltApply").textContent = `Natijalarni ko'rsatish (${list.length})`;
+  $("#resultInfo").innerHTML = `${esc(state.dealsOnly ? "Chegirmadagi mahsulotlar" : catName)} · <b>${all.length}</b> ta topildi`;
+  $("#fltApply").textContent = `Natijalarni ko'rsatish (${all.length})`;
   renderFilters();
 }
 
