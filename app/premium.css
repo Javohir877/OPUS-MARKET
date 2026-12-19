@@ -133,3 +133,21 @@ html, body { -webkit-font-smoothing: antialiased; }
 
 /* Avatar harfi aylananing aynan markazida */
 .prof .ava { display: grid !important; place-items: center !important; text-align: center; line-height: 1 !important; padding: 0 !important; flex: none; }
+
+/* Telefon tekshiruvi: savatga tugmasi barmoq uchun qulayroq (ko'rinishi o'zgarmaydi) */
+.add { position: relative; width: 34px !important; height: 34px !important; }
+.add::after { content: ""; position: absolute; inset: -6px; }
+
+/* ---------- Yorug' rejim: tungi rejim uchun qattiq yozilgan ranglarni moslash ---------- */
+[data-theme="light"] .tabbar { background: rgba(255,255,255,.94) !important; }
+[data-theme="light"] .tabbar button.active, [data-theme="light"] .tb-ai.active::after { color: #e10f2a; }
+[data-theme="light"] .buybar { background: rgba(255,255,255,.95); }
+[data-theme="light"] .mi .ri.ic { color: #1c1c1f; background: rgba(0,0,0,.04) !important; border-color: rgba(0,0,0,.08) !important; }
+[data-theme="light"] .mi:active { background: rgba(0,0,0,.04); }
+[data-theme="light"] .btn.ghost { border-color: rgba(0,0,0,.14); }
+[data-theme="light"] .searchbar:active, [data-theme="light"] .searchbar:focus-within { border-color: rgba(0,0,0,.2); }
+[data-theme="light"] .prof .ava { border-color: rgba(0,0,0,.12); }
+[data-theme="light"] .story-b.seen .ring { background: rgba(0,0,0,.12); }
+[data-theme="light"] .pc-m { background: #fff6d6; color: #8a6500; border-color: #f1d98a; }
+[data-theme="light"] .lan-hole { background: var(--bg); }
+[data-theme="light"] .lan-card { --text: #f4f4f5; --muted: #a1a1aa; --card2: #1f1f24; }
