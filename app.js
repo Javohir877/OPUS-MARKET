@@ -993,7 +993,7 @@ function removeFromCart(id) {
 }
 
 function totals() {
-  const sub = state.cart.reduce((s, x) => s + byId(x.id).price * x.qty, 0);
+  const sub = state.cart.reduce((s, x) => s + (byId(x.id) ? byId(x.id).price * x.qty : 0), 0);
   const disc = state.promo && PROMOS[state.promo] ? sub * PROMOS[state.promo] : 0;
   const pickup = $("#checkoutForm").elements.delivery.value === "pickup";
   const ship = sub === 0 || pickup || sub >= FREE_SHIP_FROM ? 0 : SHIP_PRICE;
@@ -1018,6 +1018,7 @@ function renderCart() {
   $("#cartFoot").hidden = false;
   box.innerHTML = state.cart.map(({ id, qty }) => {
     const p = byId(id);
+    if (!p) return ""; // katalog hali yuklanmagan yoki mahsulot o'chirilgan
     return `<div class="citem" data-id="${id}">
       ${img(p, 140, 140, "loaded")}
       <div class="citem-info">
@@ -1346,7 +1347,7 @@ form.elements.phone.addEventListener("focus", (e) => { if (!e.target.value) e.ta
 function renderSummary() {
   const t = totals();
   const pay = payOf(form.elements.payment.value);
-  $("#orderSummary").innerHTML = state.cart.map(({ id, qty }) =>
+  $("#orderSummary").innerHTML = state.cart.filter(({ id }) => byId(id)).map(({ id, qty }) =>
     `<div class="sum-row"><span>${esc(byId(id).name)} × ${qty}</span><span>${fmt(byId(id).price * qty)}</span></div>`).join("") +
     (t.disc ? `<div class="sum-row discount-row"><span>Chegirma (${state.promo})</span><span>−${fmt(t.disc)}</span></div>` : "") +
     `<div class="sum-row"><span>Yetkazib berish</span><span>${t.ship ? fmt(t.ship) : "Bepul"}</span></div>
